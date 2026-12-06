@@ -793,14 +793,9 @@ void main() {
 
     btn.disabled = true; show('Submitting...', 'var(--muted)');
     try {
-      const res = await fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form) });
-      const data = await res.json();
-      if (data.result === 'success') {
-        show('Thank you! Your details have been received.', 'var(--ok)');
-        form.reset();
-      } else {
-        show('Error: ' + (data.error || 'could not save'), 'var(--err)');
-      }
+      await fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+      show('Thank you! Your details have been received.', 'var(--ok)');
+      form.reset();
     } catch (err) {
       show('Network error. Please try again.', 'var(--err)');
     } finally {
