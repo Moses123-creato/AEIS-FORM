@@ -178,41 +178,29 @@
 
       <form id="leadForm" autocomplete="on" novalidate>
         <fieldset class="grid">
-          <div class="col"><label class="lbl" for="regNumber">Reg Number</label>
-            <input id="regNumber" name="regNumber" autocomplete="on" list="dl-regNumber" required></div>
-          <div class="col"><label class="lbl" for="names">Names</label>
-            <input id="names" name="names" autocomplete="name" list="dl-names" required></div>
+          <div class="col full"><label class="lbl" for="admission_number">Admission number</label>
+            <input id="admission_number" name="admission_number" placeholder="e.g. 2024/001" required></div>
+
+          <div class="col"><label class="lbl" for="firstName">First name</label>
+            <input id="firstName" name="firstName" placeholder="Jane" required autocomplete="given-name"></div>
+          <div class="col"><label class="lbl" for="lastName">Last name</label>
+            <input id="lastName" name="lastName" placeholder="Doe" required autocomplete="family-name"></div>
 
           <div class="col"><label class="lbl" for="sex">Sex</label>
-            <select id="sex" name="sex" autocomplete="sex" required>
-              <option value="">Select...</option><option>Male</option><option>Female</option>
+            <select id="sex" name="sex" required>
+              <option value="">Select...</option>
+              <option>Male</option><option>Female</option>
             </select></div>
-          <div class="col"><label class="lbl" for="dob">Date of Birth</label>
-            <input id="dob" name="dob" type="date" autocomplete="bday" required></div>
+          <div class="col"><label class="lbl" for="birthday">Date of birth</label>
+            <input id="birthday" name="birthday" type="date" required autocomplete="bday"></div>
 
-          <div class="col"><label class="lbl" for="admissionDate">Date of Admission</label>
-            <input id="admissionDate" name="admissionDate" type="date" autocomplete="on" required></div>
-          <div class="col"><label class="lbl" for="phoneNo">Phone No</label>
-            <input id="phoneNo" name="phoneNo" type="tel" autocomplete="tel" list="dl-phoneNo" required></div>
-
-          <div class="col full"><label class="lbl" for="parentNames">Names of Parents/Guardians</label>
-            <input id="parentNames" name="parentNames" autocomplete="on" list="dl-parentNames" required></div>
-
-          <div class="col"><label class="lbl" for="religion">Religion</label>
-            <select id="religion" name="religion" required>
-              <option value="">Select...</option><option>Christianity</option><option>Islamic</option>
-            </select></div>
-          <div class="col"><label class="lbl" for="parentAddress">Address of Parents/Guardians</label>
-            <input id="parentAddress" name="parentAddress" autocomplete="street-address" list="dl-parentAddress" required></div>
+          <div class="col"><label class="lbl" for="class">Class</label>
+            <input id="class" name="class" placeholder="e.g. JSS1" required></div>
+          <div class="col"><label class="lbl" for="arm">Arm</label>
+            <input id="arm" name="arm" placeholder="e.g. A" required></div>
 
           <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         </fieldset>
-
-        <datalist id="dl-regNumber"></datalist>
-        <datalist id="dl-names"></datalist>
-        <datalist id="dl-phoneNo"></datalist>
-        <datalist id="dl-parentNames"></datalist>
-        <datalist id="dl-parentAddress"></datalist>
 
         <label class="consent"><input type="checkbox" id="consent" required>
           <span>I agree that my details may be stored and used to contact me about admission.</span></label>
@@ -785,41 +773,6 @@ void main() {
   const btn = document.getElementById('btn');
   const msg = document.getElementById('msg');
 
-  const HISTORY_KEY = 'admissionFormHistory';
-  const HISTORY_FIELDS = ['regNumber', 'names', 'phoneNo', 'parentNames', 'parentAddress'];
-
-  function loadHistory() {
-    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); }
-    catch { return {}; }
-  }
-
-  function renderHistory(history) {
-    HISTORY_FIELDS.forEach((field) => {
-      const dl = document.getElementById('dl-' + field);
-      if (!dl) return;
-      dl.replaceChildren(...(history[field] || []).map((val) => {
-        const opt = document.createElement('option');
-        opt.value = val;
-        return opt;
-      }));
-    });
-  }
-
-  function saveHistory(formData) {
-    const history = loadHistory();
-    HISTORY_FIELDS.forEach((field) => {
-      const val = String(formData.get(field) || '').trim();
-      if (!val) return;
-      const list = (history[field] || []).filter((item) => item !== val);
-      list.unshift(val);
-      history[field] = list.slice(0, 20);
-    });
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch {}
-    renderHistory(history);
-  }
-
-  renderHistory(loadHistory());
-
   function show(text, color) { msg.textContent = text; msg.style.color = color; }
 
   form.addEventListener('submit', async (e) => {
@@ -829,9 +782,7 @@ void main() {
 
     btn.disabled = true; show('Submitting...', 'var(--muted)');
     try {
-      const data = new FormData(form);
-      await fetch(SCRIPT_URL, { method: 'POST', body: data, mode: 'no-cors' });
-      saveHistory(data);
+      await fetch(SCRIPT_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
       show('Thank you! Your details have been received.', 'var(--ok)');
       form.reset();
     } catch (err) {
