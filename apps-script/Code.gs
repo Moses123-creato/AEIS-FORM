@@ -1,7 +1,7 @@
 const SHEET_NAME = 'Leads';
-const HEADERS = ['Timestamp', 'Admission Number', 'First Name', 'Last Name', 'Sex',
+const HEADERS = ['Timestamp', 'First Name', 'Last Name', 'Sex',
   'Date of Birth', 'Class', 'Arm'];
-const FIELDS = ['admission_number', 'firstName', 'lastName', 'sex', 'birthday', 'class', 'arm'];
+const FIELDS = ['firstName', 'lastName', 'sex', 'birthday', 'class', 'arm'];
 
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
