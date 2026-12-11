@@ -178,23 +178,21 @@
 
       <form id="leadForm" autocomplete="on" novalidate>
         <fieldset class="grid">
-          <div class="col"><label class="lbl" for="firstName">First name</label>
-            <input id="firstName" name="firstName" placeholder="Jane" required autocomplete="given-name"></div>
-          <div class="col"><label class="lbl" for="lastName">Last name</label>
-            <input id="lastName" name="lastName" placeholder="Doe" required autocomplete="family-name"></div>
+          <div class="col full"><label class="lbl" for="name">Name</label>
+            <input id="name" name="name" placeholder="e.g. Chinedu Okonkwo" required autocomplete="name"></div>
 
-          <div class="col"><label class="lbl" for="sex">Sex</label>
-            <select id="sex" name="sex" required>
+          <div class="col"><label class="lbl" for="birthday">Date of birth</label>
+            <input id="birthday" name="birthday" type="date" required autocomplete="bday"></div>
+          <div class="col"><label class="lbl" for="gender">Gender</label>
+            <select id="gender" name="gender" required>
               <option value="">Select...</option>
               <option>Male</option><option>Female</option>
             </select></div>
-          <div class="col"><label class="lbl" for="birthday">Date of birth</label>
-            <input id="birthday" name="birthday" type="date" required autocomplete="bday"></div>
 
-          <div class="col"><label class="lbl" for="class">Class</label>
-            <input id="class" name="class" placeholder="e.g. JSS1" required></div>
-          <div class="col"><label class="lbl" for="arm">Arm</label>
-            <input id="arm" name="arm" placeholder="e.g. A" required></div>
+          <div class="col"><label class="lbl" for="level">Level</label>
+            <input id="level" name="level" placeholder="e.g. JSS 1" required></div>
+          <div class="col"><label class="lbl" for="section">Section</label>
+            <input id="section" name="section" placeholder="e.g. A" required></div>
 
           <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         </fieldset>
